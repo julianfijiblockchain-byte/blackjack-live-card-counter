@@ -43,11 +43,10 @@ code{font-family:ui-monospace,monospace;font-size:.88em;background:rgba(15,17,16
 .right{display:flex;align-items:center;gap:10px;margin-left:auto}
 .links + .right{margin-left:0}
 .lang{display:flex;border:1.5px solid currentColor;border-radius:999px;padding:2px}
-.lang{cursor:pointer;color:inherit;transition:transform .3s var(--ease)}
-.lang:hover{transform:translateY(-1px)}
-.lang b{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;padding:5px 12px;min-width:46px;text-align:center;border-radius:999px;background:currentColor}
-.lang b span{color:var(--felt)}
-.nav.on-cream .lang b span{color:var(--cream)}
+.lang button{font-size:11px;font-weight:800;letter-spacing:.06em;padding:5px 9px;border-radius:999px;color:inherit;cursor:pointer}
+.lang button.on{background:currentColor}
+.lang button.on span{color:var(--felt)}
+.nav.on-cream .lang button.on span{color:var(--cream)}
 .pill{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;background:var(--cream);color:var(--ink);font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:-.01em;white-space:nowrap;transition:transform .35s var(--ease)}
 .nav.on-cream .pill{background:var(--felt);color:var(--cream)}
 .pill:hover{transform:translateY(-2px)}
@@ -352,7 +351,7 @@ footer a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
     <a href="#faq">FAQ</a>
   </nav>
   <div class="right">
-    <button type="button" class="lang" id="langBtn" data-dyn title="Language · Idioma · 语言" aria-label="Change language"><b><span id="langLbl">EN</span></b></button>
+    <div class="lang" role="group" aria-label="Language" data-dyn><button type="button" data-l="en" lang="en"><span>EN</span></button><button type="button" data-l="es" lang="es"><span>ES</span></button><button type="button" data-l="zh" lang="zh"><span>中文</span></button></div>
     <a href="#pricing" class="pill buy"><span class="full">Get it ·</span>&nbsp;$10</a>
   </div>
 </header>
@@ -944,7 +943,7 @@ function applyLang(l){
   document.documentElement.lang = l;
   document.title = PAGE_META[l][0];
   const md = document.querySelector('meta[name=description]'); if (md) md.content = PAGE_META[l][1];
-  const lbl = document.getElementById('langLbl'); if (lbl) lbl.textContent = LANG_LABEL[l];
+  document.querySelectorAll('.lang button').forEach(b => { b.classList.toggle('on', b.dataset.l === l); b.setAttribute('aria-pressed', b.dataset.l === l); });
   document.querySelectorAll('a[data-xlink]').forEach(a => a.href = a.dataset.xlink + '?lang=' + l);
   try { localStorage.setItem('lang', l); } catch (e) {}
   document.dispatchEvent(new Event('langchange'));
@@ -1129,7 +1128,7 @@ function applyLang(l){
 
   // language
   document.addEventListener('langchange', () => { heroText(); hbRender(); $('mclose').textContent = tr('Close ✕', 'Cerrar ✕'); });
-  document.getElementById('langBtn').addEventListener('click', () => applyLang(LANGS[(LANGS.indexOf(LANG) + 1) % LANGS.length]));
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.l)));
   applyLang(LANG);
 })();
 </script>
