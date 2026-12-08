@@ -409,7 +409,7 @@ footer a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
       </svg>
     </div>
     <div class="stats">
-      <div class="stat rv"><small>Decks</small><b>8 live · 2 digital</b></div>
+      <div class="stat rv"><small>Decks</small><b>8, live tables</b></div>
       <div class="stat rv d1"><small>Count</small><b>Hi-Lo, running &amp; true</b></div>
       <div class="stat rv d2"><small>Best play</small><b>Strategy + deviations</b></div>
       <div class="stat rv"><small>Bet sizing</small><b>By true count</b></div>
@@ -456,7 +456,7 @@ footer a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
     <div class="frow rv"><span class="n">03</span><h3>It counts. Properly.</h3><p>Hi‑Lo running count and true count per deck remaining, exactly how many of each card are left, the odds of the next one, and the best amount to bet.</p></div>
     <div class="frow rv"><span class="n">04</span><h3>It tells you the best play.</h3><p>Basic strategy for your hand, with count-based deviations when the true count says the textbook is wrong.</p></div>
     <div class="frow rv"><span class="n">05</span><h3>It manages your money.</h3><p>Bet size from the count, a session plan, risk of going broke and a stop-loss that tells you when to walk away.</p></div>
-    <div class="frow rv"><span class="n">06</span><h3>It plays nice with streams.</h3><p>Transparent OBS overlay with the live count, OBS virtual camera as input, and a separate mode for 2-deck digital tables.</p></div>
+    <div class="frow rv"><span class="n">06</span><h3>It plays nice with streams.</h3><p>Transparent OBS overlay with the live count, and OBS virtual camera as input.</p></div>
   </div>
 </section>
 
@@ -502,13 +502,12 @@ footer a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
   <h2 class="title rv"><span>Up and running</span><span class="o">before the next shoe</span></h2>
   <div class="steps">
     <div class="step rv"><b>01</b><h3>Double-click</h3><p>Unzip and open <code>Launch Blackjack Card Counter.bat</code>. The first run installs everything it needs, Python included.</p></div>
-    <div class="step rv d1"><b>02</b><h3>Draw a box</h3><p>Open your live table, hit <code>Zona de la mesa</code> and drag a box over the cards and the total bubbles. Pick your hand.</p></div>
+    <div class="step rv d1"><b>02</b><h3>Draw a box</h3><p>Open your live table, hit <code>Table area</code> and drag a box over the cards and the total bubbles. Pick your hand.</p></div>
     <div class="step rv d2"><b>03</b><h3>Play</h3><p>Count, true count, the play, the odds and the bet, updated with every card dealt.</p></div>
   </div>
   <div class="chips rv">
     <span class="chip"><i></i>Online virtual casinos (8 decks)</span>
     <span class="chip"><i></i>Any live dealer table on screen</span>
-    <span class="chip"><i></i>2-deck digital tables</span>
     <span class="chip"><i></i>OBS virtual camera input</span>
   </div>
 </section>
@@ -526,7 +525,6 @@ footer a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
       <p style="opacity:.8;font-weight:600">Possibly the best $10 you'll ever spend.*</p>
       <ul class="plist">
         <li>Live mode for 8-deck live dealer tables</li>
-        <li>Digital mode for 2-deck tables</li>
         <li>Self-learning card recognition</li>
         <li>Strategy, deviations &amp; next-card odds</li>
         <li>Bankroll coach &amp; stop-loss</li>
@@ -543,7 +541,7 @@ footer a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
   <h2 class="title rv"><span>Straight</span><span class="o">answers</span></h2>
   <div class="faq rv">
     <details><summary>Will this make me a millionaire?<span class="pl">+</span></summary><div class="ans"><div><p>Probably not. Counting gives a small edge in good conditions (about 0.5% to 1.5%), and live online shoes are often shuffled early, which shrinks it. The millions are a joke. The $10 bargain is real.</p></div></div></details>
-    <details><summary>Which games does it work with?<span class="pl">+</span></summary><div class="ans"><div><p>It was tuned with online virtual casinos (8 decks, cards in perspective, total bubbles), but it works by visual recognition, so any blackjack you can see on screen works. There's also a 2-deck digital mode.</p></div></div></details>
+    <details><summary>Which games does it work with?<span class="pl">+</span></summary><div class="ans"><div><p>It was tuned with online virtual casinos (8 decks, cards in perspective, total bubbles), but it works by visual recognition, so any blackjack you can see on screen works.</p></div></div></details>
     <details><summary>Does it bet for me?<span class="pl">+</span></summary><div class="ans"><div><p>No. It reads and advises. Every decision and every click is yours.</p></div></div></details>
     <details><summary>Is it allowed?<span class="pl">+</span></summary><div class="ans"><div><p>Counting cards isn't illegal, but many online casinos ban assistance software in their terms and can limit or close accounts. Check your casino's rules. Using it is your responsibility.</p></div></div></details>
     <details><summary>What do I need?<span class="pl">+</span></summary><div class="ans"><div><p>A Windows 10 or 11 PC. The first run installs everything automatically. The app is in English, Spanish and Chinese.</p></div></div></details>
@@ -619,7 +617,7 @@ const I18N_ES = {
   [`Learns your table`]: `Aprende tu mesa`,
   [`OBS overlay`]: `Overlay para OBS`,
   [`[ House chip ]`]: `[ Ficha de la casa ]`,
-  [`Decks`]: `Mazos`, [`8 live · 2 digital`]: `8 en vivo · 2 digital`,
+  [`Decks`]: `Mazos`, [`8, live tables`]: `8, mesas en vivo`,
   [`Count`]: `Conteo`, [`Hi-Lo, running & true`]: `Hi‑Lo, corrido y real`,
   [`Best play`]: `Mejor jugada`, [`Strategy + deviations`]: `Estrategia + desviaciones`,
   [`Bet sizing`]: `Apuesta`, [`By true count`]: `Según el conteo real`,
@@ -647,7 +645,7 @@ const I18N_ES = {
   [`It manages your money.`]: `Cuida tu plata.`,
   [`Bet size from the count, a session plan, risk of going broke and a stop-loss that tells you when to walk away.`]: `Tamaño de apuesta según el conteo, un plan de sesión, riesgo de quedarte sin saldo y un stop loss que te dice cuándo levantarte.`,
   [`It plays nice with streams.`]: `Se lleva bien con el stream.`,
-  [`Transparent OBS overlay with the live count, OBS virtual camera as input, and a separate mode for 2-deck digital tables.`]: `Overlay transparente para OBS con el conteo en vivo, cámara virtual de OBS como entrada y un modo aparte para mesas digitales de 2 mazos.`,
+  [`Transparent OBS overlay with the live count, and OBS virtual camera as input.`]: `Overlay transparente para OBS con el conteo en vivo, y cámara virtual de OBS como entrada.`,
   [`Thecount`]: `<span>El</span><span class="o">conteo</span>`,
   [`Hi-Lo is the classic system: every card that leaves the shoe moves the count. A high count means the shoe is rich in tens and aces, which is good for you.`]: `Hi‑Lo es el sistema clásico: cada carta que sale del zapato mueve el conteo. Un conteo alto significa que quedan muchos dieces y ases, y eso te favorece.`,
   [`Low cards`]: `Cartas bajas`, [`Neutral`]: `Neutras`, [`High cards`]: `Cartas altas`,
@@ -664,12 +662,12 @@ const I18N_ES = {
   [`Double-click`]: `Doble clic`,
   [`Unzip and open Launch Blackjack Card Counter.bat. The first run installs everything it needs, Python included.`]: `Descomprime y abre <code>Launch Blackjack Card Counter.bat</code>. La primera vez instala todo lo que necesita, Python incluido.`,
   [`Draw a box`]: `Marca la mesa`,
-  [`Open your live table, hit Zona de la mesa and drag a box over the cards and the total bubbles. Pick your hand.`]: `Abre tu mesa en vivo, toca <code>Zona de la mesa</code> y arrastra un recuadro sobre las cartas y los globos con el total. Elige tu mano.`,
+  [`Open your live table, hit Table area and drag a box over the cards and the total bubbles. Pick your hand.`]: `Abre tu mesa en vivo, toca <code>Table area</code> (Zona de la mesa) y arrastra un recuadro sobre las cartas y los globos con el total. Elige tu mano.`,
   [`Play`]: `Juega`,
   [`Count, true count, the play, the odds and the bet, updated with every card dealt.`]: `Conteo, conteo real, la jugada, las probabilidades y la apuesta, actualizados con cada carta.`,
   [`Online virtual casinos (8 decks)`]: `<i></i>Casinos virtuales online (8 mazos)`,
   [`Any live dealer table on screen`]: `<i></i>Cualquier mesa en vivo en pantalla`,
-  [`2-deck digital tables`]: `<i></i>Mesas digitales de 2 mazos`,
+
   [`OBS virtual camera input`]: `<i></i>Cámara virtual de OBS como entrada`,
   [`Costs lessthan the minimum bet`]: `<span>Cuesta menos</span><span class="o">que la apuesta mínima</span>`,
   [`No subscription. No “pro plan”. No upsell. Ten dollars, once, and it's yours.`]: `Sin suscripción. Sin «plan pro». Sin ventas extra. Diez dólares, una vez, y es tuyo.`,
@@ -677,7 +675,7 @@ const I18N_ES = {
   [`one-time`]: `pago único`,
   [`Possibly the best $10 you'll ever spend.*`]: `Posiblemente los mejores $10 que vas a gastar.*`,
   [`Live mode for 8-deck live dealer tables`]: `Modo en vivo para mesas con crupier de 8 mazos`,
-  [`Digital mode for 2-deck tables`]: `Modo digital para mesas de 2 mazos`,
+
   [`Self-learning card recognition`]: `Reconocimiento de cartas que aprende solo`,
   [`Strategy, deviations & next-card odds`]: `Estrategia, desviaciones y probabilidad de la próxima carta`,
   [`Bankroll coach & stop-loss`]: `Coach de banca y stop loss`,
@@ -688,7 +686,7 @@ const I18N_ES = {
   [`Will this make me a millionaire?+`]: `¿Esto me va a hacer millonario?<span class="pl">+</span>`,
   [`Probably not. Counting gives a small edge in good conditions (about 0.5% to 1.5%), and live online shoes are often shuffled early, which shrinks it. The millions are a joke. The $10 bargain is real.`]: `Probablemente no. Contar da una ventaja chica en buenas condiciones (entre 0,5% y 1,5% más o menos), y en las mesas en vivo online muchas veces barajan temprano, lo que la achica. Los millones son un chiste. La ganga de los $10 es real.`,
   [`Which games does it work with?+`]: `¿Con qué juegos funciona?<span class="pl">+</span>`,
-  [`It was tuned with online virtual casinos (8 decks, cards in perspective, total bubbles), but it works by visual recognition, so any blackjack you can see on screen works. There's also a 2-deck digital mode.`]: `Fue afinado con casinos virtuales online (8 mazos, cartas en perspectiva, globos con el total), pero funciona por reconocimiento visual, así que sirve para cualquier blackjack que veas en pantalla. También tiene un modo digital de 2 mazos.`,
+  [`It was tuned with online virtual casinos (8 decks, cards in perspective, total bubbles), but it works by visual recognition, so any blackjack you can see on screen works.`]: `Fue afinado con casinos virtuales online (8 mazos, cartas en perspectiva, globos con el total), pero funciona por reconocimiento visual, así que sirve para cualquier blackjack que veas en pantalla.`,
   [`Does it bet for me?+`]: `¿Apuesta por mí?<span class="pl">+</span>`,
   [`No. It reads and advises. Every decision and every click is yours.`]: `No. Lee y aconseja. Cada decisión y cada clic son tuyos.`,
   [`Is it allowed?+`]: `¿Está permitido?<span class="pl">+</span>`,
