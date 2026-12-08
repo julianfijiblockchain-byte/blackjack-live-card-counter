@@ -352,7 +352,7 @@ footer a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
   </nav>
   <div class="right">
     <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en"><span>EN</span></button><button type="button" data-l="es"><span>ES</span></button></div>
-    <a href="#pricing" class="pill"><span class="full">Get it ·</span>&nbsp;$10</a>
+    <a href="#pricing" class="pill buy"><span class="full">Get it ·</span>&nbsp;$10</a>
   </div>
 </header>
 
@@ -384,7 +384,7 @@ footer a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
     </div>
     <div class="cta-group">
       <a href="#action" class="btn btn-line">Watch it work</a>
-      <a href="#pricing" class="btn btn-cream">Get it for $10<span class="ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a href="#pricing" class="btn btn-cream buy">Get it for $10<span class="ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
   </div>
 </section>
@@ -545,7 +545,7 @@ footer a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
     <details><summary>Does it bet for me?<span class="pl">+</span></summary><div class="ans"><div><p>No. It reads and advises. Every decision and every click is yours.</p></div></div></details>
     <details><summary>Is it allowed?<span class="pl">+</span></summary><div class="ans"><div><p>Counting cards isn't illegal, but many online casinos ban assistance software in their terms and can limit or close accounts. Check your casino's rules. Using it is your responsibility.</p></div></div></details>
     <details><summary>What do I need?<span class="pl">+</span></summary><div class="ans"><div><p>A Windows 10 or 11 PC. The first run installs everything automatically. The app is in English, Spanish and Chinese.</p></div></div></details>
-    <details><summary>How do I get it after paying?<span class="pl">+</span></summary><div class="ans"><div><p>Right after you pay you get the download, and it's in your purchase email too. Unzip it, double-click <code>Launch Blackjack Card Counter.bat</code> and the first run installs what it needs: a couple of minutes, with internet. After that it opens right away.</p></div></div></details>
+    <details><summary>How do I get it after paying?<span class="pl">+</span></summary><div class="ans"><div><p>Right after you pay you're sent back to this site and the download starts on its own (it also stays in your Whop account). Unzip it, double-click <code>Launch Blackjack Card Counter.bat</code> and the first run installs what it needs: a couple of minutes, with internet. After that it opens right away.</p></div></div></details>
     <details><summary>Is the $10 rule a refund?<span class="pl">+</span></summary><div class="ans"><div><p>No. It's arithmetic. Win one $10 hand and you've made back what you paid. Lose and, well, it's a casino.</p></div></div></details>
   </div>
 </section>
@@ -554,7 +554,7 @@ footer a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
 <section class="feltsec band final">
   <h2 class="title rv"><span>Ten dollars.</span><span class="o">One good hand pays for it.</span></h2>
   <p class="lead rv d1">After that, every count, every play and every bet suggestion is on the house.</p>
-  <div class="cta-group rv d2"><a href="#pricing" class="btn btn-cream">Get it for $10<span class="ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  <div class="cta-group rv d2"><a href="#pricing" class="btn btn-cream buy">Get it for $10<span class="ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
   <a href="https://julianfijiblockchain-byte.github.io/dragon-tiger-live-card-counter/" data-xlink="https://julianfijiblockchain-byte.github.io/dragon-tiger-live-card-counter/" class="xsell rv">
     <span class="sp">龍虎</span>
     <div><b>Also playing Dragon Tiger?</b><span>Dragon Tiger Live Card Counter: exact odds for every bet, every round. Also $10.</span></div>
@@ -598,7 +598,7 @@ const ARROW = `<span class="ab"><svg viewBox="0 0 24 24" fill="none" stroke="cur
 const I18N_ES = {
   [`Video player`]: `Reproductor de video`,
   [`How do I get it after paying?+`]: `¿Cómo lo recibo después de pagar?<span class="pl">+</span>`,
-  [`Right after you pay you get the download, and it's in your purchase email too. Unzip it, double-click Launch Blackjack Card Counter.bat and the first run installs what it needs: a couple of minutes, with internet. After that it opens right away.`]: `Apenas pagas recibes la descarga, y también llega en el correo de la compra. Descomprime el zip, haz doble clic en <code>Launch Blackjack Card Counter.bat</code> y la primera vez instala lo que necesita: un par de minutos, con internet. Después abre al instante.`,
+  [`Right after you pay you're sent back to this site and the download starts on its own (it also stays in your Whop account). Unzip it, double-click Launch Blackjack Card Counter.bat and the first run installs what it needs: a couple of minutes, with internet. After that it opens right away.`]: `Apenas pagas vuelves a este sitio y la descarga empieza sola (también queda en tu cuenta de Whop). Descomprime el zip, haz doble clic en <code>Launch Blackjack Card Counter.bat</code> y la primera vez instala lo que necesita: un par de minutos, con internet. Después abre al instante.`,
   [`In action`]: `En acción`,
   [`Features`]: `Funciones`,
   [`Pricing`]: `Precio`,
@@ -754,7 +754,7 @@ function applyLang(l){
   // toast + checkout
   let tt; const toast = h => { const t = $('toast'); t.innerHTML = h; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3400); };
   document.querySelectorAll('.buy').forEach(b => {
-    if (CHECKOUT_URL){ b.href = CHECKOUT_URL; b.target = '_blank'; b.rel = 'noopener'; }
+    if (CHECKOUT_URL) b.href = CHECKOUT_URL;
     b.addEventListener('click', e => { if (!CHECKOUT_URL){ e.preventDefault(); toast(tr('Checkout coming soon. (Site owner: set <code>CHECKOUT_URL</code> in the script.)', 'El pago estará disponible pronto. (Dueño del sitio: completa <code>CHECKOUT_URL</code> en el script.)')); } });
   });
 
