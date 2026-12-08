@@ -159,6 +159,15 @@ code{font-family:ui-monospace,monospace;font-size:.88em;background:rgba(15,17,16
 .legend li b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--cream);color:var(--ink);font-weight:900;font-size:13px;display:grid;place-items:center}
 .legend li.on{background:rgba(247,244,236,.1);border-color:var(--cream)}
 .legend li.on b{background:var(--mint)}
+.watch{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(18px,2.6vw,44px);align-items:center;margin-top:clamp(36px,calc(60 * var(--u)),70px)}
+.watch .shot{margin-top:0;aspect-ratio:16/9}
+.watch .legend{grid-template-columns:1fr;gap:10px;margin-top:0}
+.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.shot .vplay{z-index:2}
+.shot.playing{cursor:default}
+.shot.playing .vplay,.shot.playing .badge2{display:none}
+@media (max-width:1000px){ .watch{grid-template-columns:1fr} .watch .legend{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:767px){ .watch .legend{grid-template-columns:1fr} }
 
 /* features */
 .flist{margin-top:clamp(40px,calc(70 * var(--u)),80px);border-top:2px solid var(--ink)}
@@ -422,23 +431,20 @@ footer a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
     <h2 class="title rv"><span>See it</span><span class="o">work</span></h2>
     <p class="lead rv d1">A real session at a live table. Every card read, tagged and counted while the dealer is still dealing.</p>
   </div>
-  <div class="shot rv" data-video role="button" tabindex="0" aria-label="Play the video">
-    <img src="assets/app-screenshot.jpg" alt="The app on a live table: cards circled and tagged, running count +9, suggested bet and next-card odds" loading="lazy">
-    <span class="badge2"><i></i><span>Real screenshot · press play for the video</span></span>
-    <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#F7F4EC"><path d="M7 4.5v15l12-7.5z"/></svg></span>
-    <button class="hs" data-h="1" style="left:33.3%;top:33.6%" aria-label="1" type="button">1</button>
-    <button class="hs" data-h="2" style="left:11.8%;top:40.6%" aria-label="2" type="button">2</button>
-    <button class="hs" data-h="3" style="left:72.5%;top:14%" aria-label="3" type="button">3</button>
-    <button class="hs" data-h="4" style="left:84%;top:38%" aria-label="4" type="button">4</button>
-    <button class="hs" data-h="5" style="left:27.2%;top:72.5%" aria-label="5" type="button">5</button>
+  <div class="watch">
+    <div class="shot rv" role="button" tabindex="0" aria-label="Play the video">
+      <video src="assets/blackjack-ad.mp4" poster="assets/blackjack-poster.jpg" preload="metadata" playsinline></video><span class="sr">Video player</span>
+      <span class="badge2"><i></i><span>Real recording · press play</span></span>
+      <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#F7F4EC"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+    </div>
+    <ol class="legend">
+      <li data-h="1" class="rv"><b>1</b><span>Every card, read and tagged. Green +1, blue 0, red −1.</span></li>
+      <li data-h="2" class="rv d1"><b>2</b><span>Your hand, picked out from the whole table.</span></li>
+      <li data-h="3" class="rv d2"><b>3</b><span>The count. Big number, good news.</span></li>
+      <li data-h="4" class="rv d3"><b>4</b><span>When to bet, how much, and when to stop.</span></li>
+      <li data-h="5" class="rv d3"><b>5</b><span>What's likely next, versus a normal shoe.</span></li>
+    </ol>
   </div>
-  <ol class="legend">
-    <li data-h="1" class="rv"><b>1</b><span>Every card, read and tagged. Green +1, blue 0, red −1.</span></li>
-    <li data-h="2" class="rv d1"><b>2</b><span>Your hand, picked out from the whole table.</span></li>
-    <li data-h="3" class="rv d2"><b>3</b><span>The count. Big number, good news.</span></li>
-    <li data-h="4" class="rv d3"><b>4</b><span>When to bet, how much, and when to stop.</span></li>
-    <li data-h="5" class="rv d3"><b>5</b><span>What's likely next, versus a normal shoe.</span></li>
-  </ol>
 </section>
 
 <!-- FEATURES -->
@@ -592,6 +598,7 @@ const PAGE_META = {
 };
 const ARROW = `<span class="ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>`;
 const I18N_ES = {
+  [`Video player`]: `Reproductor de video`,
   [`How do I get it after paying?+`]: `¿Cómo lo recibo después de pagar?<span class="pl">+</span>`,
   [`Right after you pay you get the download, and it's in your purchase email too. Unzip it, double-click Launch Blackjack Card Counter.bat and the first run installs what it needs: a couple of minutes, with internet. After that it opens right away.`]: `Apenas pagas recibes la descarga, y también llega en el correo de la compra. Descomprime el zip, haz doble clic en <code>Launch Blackjack Card Counter.bat</code> y la primera vez instala lo que necesita: un par de minutos, con internet. Después abre al instante.`,
   [`In action`]: `En acción`,
@@ -622,7 +629,7 @@ const I18N_ES = {
   [`Built for live dealer tables, where cards arrive tilted, stacked and half-hidden. That's exactly what it was trained on.`]: `Hecho para mesas con crupier en vivo, donde las cartas llegan inclinadas, apiladas y medio tapadas. Justo con eso fue entrenado.`,
   [`See itwork`]: `<span>Míralo</span><span class="o">funcionar</span>`,
   [`A real session at a live table. Every card read, tagged and counted while the dealer is still dealing.`]: `Una sesión real en una mesa en vivo. Cada carta leída, marcada y contada mientras el crupier todavía reparte.`,
-  [`Real screenshot · press play for the video`]: `<i></i><span>Captura real · dale play al video</span>`,
+  [`Real recording · press play`]: `<i></i><span>Grabación real · dale play</span>`,
   [`Every card, read and tagged. Green +1, blue 0, red −1.`]: `Cada carta, leída y marcada. Verde +1, azul 0, rojo −1.`,
   [`Your hand, picked out from the whole table.`]: `Tu mano, separada del resto de la mesa.`,
   [`The count. Big number, good news.`]: `El conteo. Número grande, buenas noticias.`,
@@ -867,26 +874,17 @@ function applyLang(l){
     if (el.classList.contains('hs')) el.addEventListener('click', e => { e.stopPropagation(); setH(el.dataset.h); });
   });
 
-  // video modal (placeholder preview until VIDEO_URL is set)
-  const PREVIEW = () => `assets/preview-${LANG}.mp4`;
-  const modal = $('modal'), player = $('player');
-  function openVideo(){
-    let html;
-    if (!VIDEO_URL) html = `<video src="${PREVIEW()}" controls autoplay muted loop playsinline poster="assets/app-screenshot.jpg"></video>`;
-    else if (/youtu\.?be/.test(VIDEO_URL)){
-      const id = (VIDEO_URL.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{6,})/) || [])[1];
-      html = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video"></iframe>`;
-    } else html = `<video src="${VIDEO_URL}" controls autoplay playsinline poster="assets/blackjack-poster.jpg"></video>`;
-    player.innerHTML = html; modal.classList.add('on'); $('mclose').focus();
+  // video: plays right where it is, with sound and controls (no popup)
+  const shot = document.querySelector('.shot'), vid = shot.querySelector('video');
+  if (VIDEO_URL && !/youtu\.?be/.test(VIDEO_URL)) vid.src = VIDEO_URL;
+  function playInline(){
+    if (shot.classList.contains('playing')) return;
+    shot.classList.add('playing'); vid.controls = true; vid.muted = false;
+    vid.play().catch(() => {});
   }
-  function closeVideo(){ modal.classList.remove('on'); setTimeout(() => player.innerHTML = '', 400); }
-  document.querySelectorAll('[data-video]').forEach(el => {
-    el.addEventListener('click', openVideo);
-    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openVideo(); } });
-  });
-  $('mclose').addEventListener('click', closeVideo);
-  modal.addEventListener('click', e => { if (e.target === modal) closeVideo(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('on')) closeVideo(); });
+  shot.addEventListener('click', playInline);
+  shot.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !shot.classList.contains('playing')){ e.preventDefault(); playInline(); } });
+  vid.addEventListener('ended', () => { shot.classList.remove('playing'); vid.controls = false; vid.load(); });
 
   // hand maker: one random card per click; after two cards the next click clears the hand
   const hbHand = $('hbHand'), hbTotal = $('hbTotal'), hbBtn = $('hbBtn');
