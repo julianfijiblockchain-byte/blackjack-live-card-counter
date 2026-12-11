@@ -439,7 +439,7 @@ html[lang=es] .langnote .es,html[lang=zh] .langnote .zh{display:inline}
       <div class="pcard c1" id="card1"><div class="face r"><div class="rk">K<small>♥</small></div><div class="big">♥</div></div><div class="back"></div></div>
       <div class="pcard c2" id="card2"><div class="face"><div class="rk">6<small>♣</small></div><div class="big">♣</div></div><div class="back"></div></div>
       <div class="badge" id="badge">16 vs 10</div>
-      <div class="verdict" id="verdict" data-dyn>Best play: Stand</div>
+      <div class="verdict" id="verdict" data-dyn>Best play: Hit</div>
     </div>
   </div>
   <canvas class="petals" id="petals"></canvas>
@@ -884,7 +884,7 @@ const I18N_ZH = {
   // Blackjack messages built in code
   [`Checkout coming soon. (Site owner: set <code>CHECKOUT_URL</code> in the script.)`]: `结账即将开放。（网站所有者：请在脚本中设置 <code>CHECKOUT_URL</code>。）`,
   [`Move your cursor down to deal`]: `向下移动鼠标来发牌`,
-  [`Best play: Stand`]: `最佳打法：停牌`,
+  [`Best play: Hit`]: `最佳打法：要牌`,
   [`16 vs 10`]: `16 对 10`,
   [`BLACKJACK PAYS 3 TO 2 · DEALER STANDS ON 17 · INSURANCE PAYS 2 TO 1`]: `21 点赔 3 比 2 · 庄家 17 点停牌 · 保险赔 2 比 1`,
   [`Try your luck`]: `试试手气`,
@@ -1145,7 +1145,7 @@ function applyLang(l){
   requestAnimationFrame(loop);
   function heroText(){
     cue.textContent = tr('Move your cursor down to deal', 'Baja el cursor para repartir');
-    ver.textContent = tr('Best play: Stand', 'Mejor jugada: plantarse');
+    ver.textContent = tr('Best play: Hit', 'Mejor jugada: pedir carta');
     badge.textContent = tr('16 vs 10', '16 contra 10');
     $('arcText').textContent = tr('BLACKJACK PAYS 3 TO 2 · DEALER STANDS ON 17 · INSURANCE PAYS 2 TO 1', 'EL BLACKJACK PAGA 3 A 2 · LA BANCA SE PLANTA EN 17 · EL SEGURO PAGA 2 A 1');
   }
