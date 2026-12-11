@@ -400,10 +400,10 @@ footer a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
 .langnote{display:none;align-items:center;gap:9px;width:fit-content;max-width:100%;margin-top:16px;padding:8px 16px 8px 12px;border-radius:16px;background:rgba(250,246,238,.13);border:1px solid rgba(250,246,238,.38);font-size:14px;font-weight:700;line-height:1.35}
 .langnote svg{flex:none}
 .langnote span{display:none}
-html[lang=es] .langnote,html[lang=zh] .langnote{display:flex;animation:langnoteIn .45s cubic-bezier(.2,.7,.2,1)}
-html[lang=es] .langnote .es,html[lang=zh] .langnote .zh{display:inline}
+html[lang=zh] .langnote{display:flex;animation:langnoteIn .45s cubic-bezier(.2,.7,.2,1)}
+html[lang=zh] .langnote .zh{display:inline}
 @keyframes langnoteIn{from{opacity:0;transform:translateY(5px)}}
-@media (prefers-reduced-motion:reduce){html[lang=es] .langnote,html[lang=zh] .langnote{animation:none}}
+@media (prefers-reduced-motion:reduce){html[lang=zh] .langnote{animation:none}}
 </style>
 </head>
 <body>
@@ -502,7 +502,7 @@ html[lang=es] .langnote .es,html[lang=zh] .langnote .zh{display:inline}
   </div>
   <div class="watch">
     <div class="shot rv" role="button" tabindex="0" aria-label="Play the video">
-      <video src="assets/blackjack-ad.mp4" poster="assets/blackjack-poster.jpg" preload="metadata" playsinline></video><span class="sr">Video player</span>
+      <video src="assets/blackjack-ad-en.mp4" poster="assets/blackjack-poster-en.jpg" preload="metadata" playsinline></video><span class="sr">Video player</span>
       <span class="badge2"><i></i><span>Real recording · press play</span></span>
       <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#F7F4EC"><path d="M7 4.5v15l12-7.5z"/></svg></span>
     </div>
@@ -653,10 +653,13 @@ html[lang=es] .langnote .es,html[lang=zh] .langnote .zh{display:inline}
 <script>
 /* ==================== SITE OWNER SETTINGS ====================
    CHECKOUT_URL: your Whop checkout link for this product (Whop delivers the zip after payment)
-   VIDEO_URL:    your demo video. An .mp4 file (e.g. "assets/demo.mp4") or a YouTube link.
-                 Empty = the placeholder preview (assets/preview-en.mp4 / preview-es.mp4). */
+   VIDEOS:       the ad for each language: [video, cover image shown before it plays].
+                 Chinese visitors get the English one (with a note that the software is in Chinese). */
 const CHECKOUT_URL = "https://whop.com/checkout/plan_ujGIQuvHe6h1K";
-const VIDEO_URL = "assets/blackjack-ad.mp4";
+const VIDEOS = {
+  en: ["assets/blackjack-ad-en.mp4", "assets/blackjack-poster-en.jpg"],
+  es: ["assets/blackjack-ad-es.mp4", "assets/blackjack-poster-es.jpg"],
+};
 
 /* ==================== Language (EN / ES / 中文) ==================== */
 const PAGE_META = {
@@ -1184,7 +1187,13 @@ function applyLang(l){
 
   // video: plays right where it is, with sound and controls (no popup)
   const shot = document.querySelector('.shot'), vid = shot.querySelector('video');
-  if (VIDEO_URL && !/youtu\.?be/.test(VIDEO_URL)) vid.src = VIDEO_URL;
+  function videoForLang(){
+    const [src, poster] = VIDEOS[LANG] || VIDEOS.en;
+    if (vid.getAttribute('src') === src) return;
+    shot.classList.remove('playing'); vid.controls = false; vid.pause();   // a video in the old language stops
+    vid.poster = poster; vid.src = src; vid.load();
+  }
+  videoForLang(); document.addEventListener('langchange', videoForLang);
   function playInline(){
     if (shot.classList.contains('playing')) return;
     shot.classList.add('playing'); vid.controls = true; vid.muted = false;
